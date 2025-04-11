@@ -68,6 +68,13 @@ defmodule Indexer.Block.Catchup.Fetcher do
           |> Stream.map(&Enum.count/1)
           |> Enum.sum()
 
+        missing_block_count = 
+          if first == 0 and missing_block_count == 1 do
+            0  # Force it to zero if we're just missing the genesis block
+          else
+            missing_block_count
+          end
+
         stream_fetch_and_import(state, missing_ranges)
 
         %{
